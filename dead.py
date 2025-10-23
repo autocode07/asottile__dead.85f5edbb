@@ -124,12 +124,12 @@ class Visitor(ast.NodeVisitor):
         line = line.split(':', 1)[1].strip()
         func_match = TYPE_FUNC_RE.match(line)
         if not func_match:
-            parts: Tuple[str, ...] = (line,)
-        else:
             parts = (
                 func_match.group(1).replace('*', ''),
                 func_match.group(2).strip(),
             )
+        else:
+            parts: Tuple[str, ...] = (line,)
 
         for part in parts:
             ast_obj = ast.parse(part, f'<{self.filename}:{lineno}: comment>')
