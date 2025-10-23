@@ -103,10 +103,8 @@ class Visitor(ast.NodeVisitor):
     # TODO: AnnAssign
 
     def visit_Name(self, node: ast.Name) -> None:
-        if isinstance(node.ctx, ast.Load):
-            self.reads_target[node.id].add(self.definition_str(node))
-
-        self.generic_visit(node)
+        """TODO: Implement this function"""
+        pass
 
     def visit_Attribute(self, node: ast.Attribute) -> None:
         if isinstance(node.ctx, ast.Load):
