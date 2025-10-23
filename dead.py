@@ -63,11 +63,13 @@ class Visitor(ast.NodeVisitor):
         return self._file_line(self.filename, node.lineno)
 
     def visit_ImportFrom(self, node: ast.ImportFrom) -> None:
-        for name in node.names:
-            self.reads_target[name.name].add(self.definition_str(node))
-            if not self.is_test and name.asname:
-                self.defines[name.asname].add(self.definition_str(node))
-
+        """TODO: Implement this function"""
+        if not self.is_test and node.names:
+            for alias in node.names:
+                name = alias.asname if alias.asname else alias.name
+                if name != '*':  # Skip star imports
+                    self.defines[name].add(self.definition_str(node))
+    
         self.generic_visit(node)
 
     def visit_ClassDef(self, node: ast.ClassDef) -> None:
