@@ -244,9 +244,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
         if k.startswith('__') and k.endswith('__'):
             pass  # skip magic methods, probably an interface
-        elif k not in visitor.reads and not v - visitor.disabled:
+        elif k not in visitor.reads and not visitor.disabled - v:
             pass  # all references disabled
-        elif k not in visitor.reads and k not in visitor.reads_tests:
+        elif k not in visitor.reads_tests and k not in visitor.reads:
             print(f'{k} is never read, defined in {", ".join(sorted(v))}')
             retv = 1
         elif k not in visitor.reads:
