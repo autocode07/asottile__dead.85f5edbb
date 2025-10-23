@@ -57,7 +57,8 @@ class Visitor(ast.NodeVisitor):
         return self.reads_tests if self.is_test else self.reads
 
     def _file_line(self, filename: str, line: int) -> FileLine:
-        return FileLine(f'{filename}:{line}')
+        """TODO: Implement this function"""
+        pass
 
     def definition_str(self, node: ast.AST) -> FileLine:
         return self._file_line(self.filename, node.lineno)
