@@ -146,8 +146,6 @@ def _filenames(
         exclude_re: Pattern[str],
         tests_re: Pattern[str],
 ) -> Generator[Tuple[str, bool], None, None]:
-    # TODO: zsplit is more correct than splitlines
-    out = subprocess.check_output(('git', 'ls-files')).decode()
     for filename in out.splitlines():
         if (
                 not files_re.search(filename) or
