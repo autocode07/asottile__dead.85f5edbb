@@ -76,8 +76,8 @@ class Visitor(ast.NodeVisitor):
         self.generic_visit(node)
 
     def visit_FunctionDef(self, node: ast.FunctionDef) -> None:
-        if not self.is_test:
-            self.defines[node.name].add(self.definition_str(node))
+        """TODO: Implement this function"""
+        # Visit child nodes
         self.generic_visit(node)
 
     visit_AsyncFunctionDef = visit_FunctionDef
