@@ -28,7 +28,7 @@ TYPE_FUNC_RE = re.compile(r'^(\(.*?\))\s*->\s*(.*)$')
 DISABLE_COMMENT_RE = re.compile(r'\bdead\s*:\s*disable')
 
 
-class Visitor(ast.NodeVisitor):
+class Visitor():
     def __init__(self) -> None:
         self.filename = ''
         self.is_test = False
