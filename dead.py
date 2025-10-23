@@ -229,11 +229,6 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         with visitor.file_ctx(filename, is_test=is_test):
             visitor.visit(tree)
 
-            with open(filename, 'rb') as f:
-                for tp, s, (lineno, _), _, _ in tokenize.tokenize(f.readline):
-                    if tp == tokenize.COMMENT:
-                        visitor.visit_comment(lineno, s)
-
     retv = 0
 
     unused_ignores = visitor.disabled.copy()
