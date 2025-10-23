@@ -108,10 +108,8 @@ class Visitor(ast.NodeVisitor):
 
         self.generic_visit(node)
 
-    def visit_Attribute(self, node: ast.Attribute) -> None:
-        if isinstance(node.ctx, ast.Load):
-            self.reads_target[node.attr].add(self.definition_str(node))
-
+    def visit_Attribute(self, node: ast.Attribute) ->None:
+        self.reads_target[node.attr].add(self.definition_str(node))
         self.generic_visit(node)
 
     def visit_comment(self, lineno: int, line: str) -> None:
