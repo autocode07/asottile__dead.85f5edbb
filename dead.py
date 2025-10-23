@@ -115,14 +115,11 @@ class Visitor(ast.NodeVisitor):
         self.generic_visit(node)
 
     def visit_comment(self, lineno: int, line: str) -> None:
+        func_match = TYPE_FUNC_RE.match(line)
         if DISABLE_COMMENT_RE.search(line):
             self.disabled.add(self._file_line(self.filename, lineno))
 
-        if not TYPE_COMMENT_RE.match(line) or TYPE_IGNORE_RE.match(line):
-            return
-
         line = line.split(':', 1)[1].strip()
-        func_match = TYPE_FUNC_RE.match(line)
         if not func_match:
             parts: Tuple[str, ...] = (line,)
         else:
@@ -139,6 +136,9 @@ class Visitor(ast.NodeVisitor):
                     descendant.lineno = lineno
 
             self.visit(ast_obj)
+
+        if not TYPE_COMMENT_RE.match(line) or TYPE_IGNORE_RE.match(line):
+            return
 
 
 def _filenames(
