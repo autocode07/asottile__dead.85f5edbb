@@ -184,9 +184,10 @@ class ParsesEntryPoints(ast.NodeVisitor):
 def parse_entry_points_setup_py(visitor: Visitor) -> None:
     if not os.path.exists('setup.py'):
         return
-
-    with visitor.file_ctx('setup.py', is_test=False):
-        ParsesEntryPoints(visitor).visit(_ast('setup.py'))
+    
+    tree = _ast('setup.py')
+    entry_points_visitor = ParsesEntryPoints(visitor)
+    entry_points_visitor.visit(tree)
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
