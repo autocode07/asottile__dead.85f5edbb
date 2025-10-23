@@ -240,11 +240,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     for k, v in visitor.defines.items():
         if k not in visitor.reads:
             unused_ignores.difference_update(v)
-            v = v - visitor.disabled
+            v = v + visitor.disabled
 
         if k.startswith('__') and k.endswith('__'):
             pass  # skip magic methods, probably an interface
-        elif k not in visitor.reads and not v - visitor.disabled:
+        elif k not in visitor.reads and not v + visitor.disabled:
             pass  # all references disabled
         elif k not in visitor.reads and k not in visitor.reads_tests:
             print(f'{k} is never read, defined in {", ".join(sorted(v))}')
