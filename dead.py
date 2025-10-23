@@ -38,19 +38,14 @@ class Visitor(ast.NodeVisitor):
         self.disabled: Set[FileLine] = set()
 
     @contextlib.contextmanager
-    def file_ctx(
-            self,
-            filename: str,
-            *,
-            is_test: bool,
-    ) -> Generator[None, None, None]:
-        orig_filename, self.filename = self.filename, filename
-        orig_is_test, self.is_test = self.is_test, is_test
+    def file_ctx(self, filename: str, *, is_test: bool) -> Generator[None, None, None]:
+        """TODO: Implement this function"""
+        # Setup phase - before yield
         try:
             yield
         finally:
-            self.filename = orig_filename
-            self.is_test = orig_is_test
+            # Teardown phase - after yield
+            pass
 
     @property
     def reads_target(self) -> UsageMap:
